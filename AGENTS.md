@@ -1,6 +1,6 @@
 # horizon-dashboard
 
-Rama por defecto en GitHub: `master`.
+Rama por defecto en GitHub: `main`. `master` está obsoleta: no se trabaja ni se abren PR contra ella.
 
 ## Proyecto
 
