@@ -1,10 +1,484 @@
 /* Additional styles */
-@import "css/additional-styles/utility-patterns.css";
-@import "css/additional-styles/flatpickr.css";
+@import "shared/styles/variables.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+ * Library theme tokens, unlayered on purpose.
+ *
+ * @sito/dashboard-app paints its whole chrome from these and always reads
+ * them through var(), so retinting the tokens is enough and nothing needs
+ * forking. Every baked hex in its main.css is followed by a color-mix() twin
+ * reading the same token, so the overrides reach those declarations too.
+ *
+ * Unlayered because the library declares the same names inside @layer theme
+ * and so does our @theme block, both at :root specificity. Unlayered CSS wins
+ * over layered CSS whatever order vite injects them in, which is the only way
+ * to make this deterministic.
+ */
+:root {
+  /* The library ramps these three from darkest to lightest and spends the
+     lightest on the surfaces that sit closest to the reader: table rows,
+     dropdowns, popups. A dark theme inverts the ramp, so base-light is the
+     raised surface here and base-dark is the extra step a hover takes. */
+  --color-base: #0a1726; /* drawer, footer, header row, plain buttons */
+  --color-base-light: #0f2133; /* table rows, dropdowns, popups, dialogs */
+  --color-base-dark: #16293c; /* hover states and chips */
+
+  --color-text: #e8eef5;
+  --color-text-muted: #8fa9bf;
+  --color-border: #24384a;
+
+  --color-primary: #c69e3b;
+  --color-bg-primary: #b8860b;
+  --color-hover-primary: #ddb75c;
+  --color-secondary: #d27d6b;
+
+  --color-bg-info: #0070ba;
+  --color-info: #fbfbfb;
+  --color-bg-success: #065f46;
+  --color-success: #fbfbfb;
+  --color-bg-warning: #ffa500;
+  --color-warning: #000000;
+  --color-bg-error: #b63d3d;
+  --color-error: #fbfbfb;
+
+  /* The tint a plain library button takes on hover. It maps to --color-base,
+     which is also what the header row and the drawer are painted with, so
+     those hovers landed on the colour they already were and lit up nothing. */
+  --sito-ui-color-default-light: color-mix(
+    in oklab,
+    var(--color-sheen) 14%,
+    transparent
+  );
+
+  /* the light the chrome catches, only ever used translucent, and the glow a
+     tile carries behind its icon. Declared here rather than in @theme because
+     neither is a utility and tailwind drops an unused theme token. */
+  /* One radius for every control. The library and this file each had their
+     own idea of it, so a pill sat next to a rounded rectangle in the same
+     dialog. --sito-ui-radius-pill is the library's button radius; its
+     --sito-ui-radius-round is left alone because the button spinner is a
+     circle and reads it too. */
+  --radius-control: 0.75rem;
+  --sito-ui-radius-pill: var(--radius-control);
+
+  --color-sheen: #72a6b5;
+  --color-glow: #143a54;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-fg);
+}
+
+/* The header was the one place the old theme shouted: a full width gold bar.
+   The art keeps the chrome navy and spends the gold on the links and the
+   illustrations, so the bars join the ramp. Delete this rule to get the gold
+   bars back. */
+.header,
+.page-header {
+  background-color: var(--color-surface);
+}
+
+/* The library reads --color-base-light for two unrelated jobs: text on the
+   coloured chrome, and the raised state of a drawer row. The token stays
+   white for the text, so the raised states are set here instead. */
+.drawer-list-item:hover,
+.drawer-list-item.active {
+  background-color: var(--color-surface-raised);
+}
+
+.drawer-list-item-child:hover,
+.drawer-list-item-child.active {
+  background-color: var(--color-surface-raised);
+}
+
+/* The round buttons on the header take base/30, which used to be a white veil
+   over a navy bar. Now that base is navy the veil would vanish, so they take
+   the sheen instead. Their :hover stays the library's secondary. */
+.navbar-right .actions-container .actions-container-item .action,
+.page-header .action {
+  background-color: color-mix(in oklab, var(--color-sheen) 12%, transparent);
+}
+
+/* The library hovers these to --color-secondary, which horizon also spends on
+   error labels, so a plain list or insert button flashed salmon. They take a
+   stronger sheen instead, the same light the tiles catch. */
+.navbar-right
+  .actions-container
+  .actions-container-item
+  .action:hover:not(:disabled),
+.page-header .action:hover:not(:disabled) {
+  background-color: color-mix(in oklab, var(--color-sheen) 24%, transparent);
+}
+
+/* and that hover was painted on disabled actions too, at full strength, so
+   the one pointing at the route you are already on looked clickable */
+.navbar-right .actions-container .actions-container-item .action:disabled,
+.page-header .action:disabled {
+  opacity: 0.4;
+}
+
+.navbar-right .actions-container .actions-container-item .action:disabled:hover,
+.page-header .action:disabled:hover {
+  background-color: color-mix(in oklab, var(--color-sheen) 12%, transparent);
+}
+
+/* --color-base-light carries a second, unrelated job: the text laid over the
+   coloured chrome and the filled buttons. It was white because the ramp's
+   lightest step happened to be white; now that the ramp is dark it has to be
+   named here. */
+.header,
+.header h1,
+.header .icon-button,
+.navbar-menu,
+.navbar-title,
+.navbar-right .actions-container .actions-container-item .action,
+.page-header,
+.page-header-back,
+.page-header .action,
+.page-header-actions-mobile .actions-dropdown-trigger,
+.button.submit.primary,
+.button.submit.secondary,
+.icon-button.submit.primary,
+.icon-button.submit.secondary,
+.top-banner--primary,
+.top-banner--secondary,
+.top-banner--tertiary,
+.top-banner--quaternary {
+  color: var(--color-fg);
+}
+
+/* react-draft-wysiwyg ships its own stylesheet with every surface hardcoded
+   white, so it is the one island the tokens cannot reach. Only the chrome the
+   editor actually shows is repainted here: toolbar, buttons, dropdowns and
+   the popups they open. */
+.rdw-editor-toolbar {
+  background-color: var(--color-base);
+  border-color: var(--color-border);
+}
+
+.rdw-option-wrapper,
+.rdw-dropdown-wrapper,
+.rdw-dropdown-wrapper:hover {
+  background-color: var(--color-base-dark);
+  border-color: var(--color-border);
+  color: var(--color-fg);
+  box-shadow: none;
+}
+
+/* the body has no border of its own and the raised navy is close enough to
+   the page that the box would vanish without one */
+.rdw-editor-main {
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 0.25rem 0.25rem;
+}
+
+.rdw-option-wrapper:hover {
+  box-shadow: none;
+  background-color: var(--color-surface-raised);
+}
+
+.rdw-option-active {
+  background-color: var(--color-primary);
+  box-shadow: none;
+}
+
+/* the icons are black png sprites, so they need inverting to read on navy */
+.rdw-option-wrapper img {
+  filter: invert(1);
+}
+
+.rdw-dropdown-optionwrapper,
+.rdw-dropdown-optionwrapper:hover,
+.rdw-colorpicker-modal,
+.rdw-link-modal,
+.rdw-embedded-modal,
+.rdw-emoji-modal,
+.rdw-image-modal,
+.rdw-suggestion-dropdown {
+  background-color: var(--color-base-light);
+  border-color: var(--color-border);
+  color: var(--color-fg);
+  box-shadow: none;
+}
+
+.rdw-dropdownoption-highlighted,
+.rdw-dropdownoption-active {
+  background-color: var(--color-surface-raised);
+}
+
+.rdw-link-modal-btn,
+.rdw-embedded-modal-btn,
+.rdw-image-modal-btn {
+  background-color: var(--color-base-dark);
+  border-color: var(--color-border);
+  color: var(--color-fg);
+}
+
+.rdw-link-modal-input,
+.rdw-embedded-modal-link-input,
+.rdw-image-modal-url-input {
+  background-color: var(--color-page);
+  border-color: var(--color-border);
+  color: var(--color-fg);
+}
+
+.page-title {
+  @apply mb-5 text-2xl font-bold md:text-3xl;
+}
+
+/* The save button of an entity form floats: the forms run long and the button
+   used to sit at the bottom of whatever the last field happened to be. It
+   stacks under the scroll to top button, which is why that one sits higher
+   than a corner button usually would. */
+.save-fab {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  z-index: 40;
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  background-color: var(--color-bg-primary);
+  color: var(--color-page);
+  font-size: 1.125rem;
+  transition: background-color 0.2s;
+}
+
+.save-fab:hover:not(:disabled) {
+  background-color: var(--color-primary);
+}
+
+.save-fab:disabled {
+  opacity: 0.5;
+}
+
+/* The library's icon buttons take --sito-ui-radius-round, a full circle, and
+   so does the button spinner. Only the buttons are squared off here. */
+.sito-ui-icon-button,
+.action {
+  border-radius: var(--radius-control);
+}
+
+/* A column header is a button that the library disables when the column
+   cannot be sorted, but it lights the hover either way, so headers that do
+   nothing looked as clickable as the ones that do. The button keeps the
+   library's own highlight; only the dead ones are put out. */
+.table-headers-cell:disabled:hover {
+  background-color: transparent;
+}
+
+.table-headers-cell:enabled {
+  cursor: pointer;
+}
+
+/* The drawer is a fixed 100vh block with no scroll of its own, so an entry
+   past the fold simply falls off the bottom: adding Seguridad under settings
+   pushed sign out out of a 720px screen. The list takes the space the header
+   leaves and scrolls inside it. */
+.drawer {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-menu-list {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Fields that read as one line. A text input stretches to whatever it is
+   given, and on a wide screen a lone name field is a very long way to type
+   eight letters. */
+.form-pair,
+.form-triplet {
+  @apply grid w-full grid-cols-1 items-start gap-x-6;
+}
+
+.form-pair {
+  @apply sm:grid-cols-2;
+}
+
+.form-triplet {
+  @apply sm:grid-cols-3;
+}
+
+/* The landing page of a drawer group: one card per child, wearing the same
+   frame as everything else. */
+.section-grid {
+  display: grid;
+  width: 100%;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.section-card {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--color-fg);
+  font-size: 1.125rem;
+  font-weight: 500;
+  transition: filter 0.2s;
+  background:
+    radial-gradient(
+        circle at 50% 50%,
+        color-mix(in oklab, var(--color-glow) 40%, transparent),
+        transparent 75%
+      )
+      padding-box,
+    linear-gradient(
+        160deg,
+        color-mix(in oklab, var(--color-sheen) 32%, transparent),
+        color-mix(in oklab, var(--color-sheen) 11%, transparent)
+      )
+      border-box;
+}
+
+.section-card:hover {
+  filter: brightness(1.35);
+}
+
+.section-card:active {
+  transform: scale(0.97);
+}
+
+/* A relation row wears the same frame the pictures do, so a list of them
+   reads as a stack of cards rather than a run of loose text. The columns are
+   fixed: without a width every cell sized to its own content and the labels
+   never lined up from one row to the next. */
+.relation-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background:
+    radial-gradient(
+        circle at 50% 50%,
+        color-mix(in oklab, var(--color-glow) 40%, transparent),
+        transparent 75%
+      )
+      padding-box,
+    linear-gradient(
+        160deg,
+        color-mix(in oklab, var(--color-sheen) 32%, transparent),
+        color-mix(in oklab, var(--color-sheen) 11%, transparent)
+      )
+      border-box;
+}
+
+.relation-row-cell {
+  flex: 0 0 12rem;
+  min-width: 0;
+}
+
+.relation-row-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Tabs. The library builds the active one as a filled button and the rest as
+   outlined ones, so the row changed height as you moved along it. Plain CSS
+   with !important because the library sets those three the same way, and
+   @apply output is layered and would lose. */
+.tabs-container .tab {
+  height: auto !important;
+  padding: 0.625rem 1.25rem !important;
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+  background-color: transparent !important;
+  color: var(--color-fg-muted);
+  font-weight: 500;
+}
+
+.tabs-container .tab:hover:not(.active) {
+  color: var(--color-fg);
+  background-color: color-mix(
+    in oklab,
+    var(--color-sheen) 8%,
+    transparent
+  ) !important;
+}
+
+/* the active tab and the panel share one surface, so the two read as a single
+   shape with no seam between them */
+.tabs-container .tab.active {
+  background-color: var(--color-surface-raised) !important;
+  color: var(--color-fg);
+}
+
+.tabs-container {
+  gap: 0.125rem;
+  margin-bottom: 0;
+}
+
+.tabs-layout-main > :not(.tabs-container) {
+  background-color: var(--color-surface-raised);
+  border-radius: 0 0.5rem 0.5rem 0.5rem;
+  padding: 1.25rem;
+  /* the tab forms carry an mt-5 from when the panel had no surface of its
+     own; it is the whole gap between the active tab and the panel */
+  margin-top: 0;
+}
+
+/* Form layout: the fields stack in the first column with their images in a
+   row underneath, and the description takes the second column whole. The
+   forms are wide and the description is the only field that wants the room. */
+.form-grid {
+  @apply grid w-full grid-cols-1 items-start gap-x-10 gap-y-6 lg:grid-cols-2;
+}
+
+.form-column {
+  @apply flex w-full flex-col items-start;
+}
+
+.form-images {
+  @apply flex flex-wrap items-start gap-8;
+}
+
+/* The library scales its own buttons to .97 while they are held down. Ours are
+   plain elements, so they never did; this is the same number. */
+.submit:enabled:active,
+.outlined:enabled:active,
+.icon-button:enabled:active,
+.save-fab:enabled:active,
+.relation-row-actions button:enabled:active {
+  transform: scale(0.97);
+}
+
+/* A frame the way the game art draws one, measured off the tiles rather than
+   guessed: no fill of its own, a glow behind the icon, and a border lit from
+   the top. The light falls off towards the bottom right, so the top edge
+   carries about 30% and the right edge about 11%. Deliberately no box-shadow,
+   the art has none and the glow is what separates the tile from the page. */
+.tile {
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(
+        circle at 50% 50%,
+        color-mix(in oklab, var(--color-glow) 55%, transparent),
+        transparent 70%
+      )
+      padding-box,
+    linear-gradient(
+        160deg,
+        color-mix(in oklab, var(--color-sheen) 32%, transparent),
+        color-mix(in oklab, var(--color-sheen) 11%, transparent)
+      )
+      border-box;
+}
 
 .small-image {
   @apply w-10 h-10 min-h-10 min-w-10;
@@ -52,12 +526,6 @@ h3 {
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 .disabled-link {
   pointer-events: none;
 }
@@ -72,12 +540,12 @@ textarea {
 
 .submit {
   padding: 5px 20px;
-  @apply relative text-white border-2 border-light-primary bg-light-primary transition enabled:hover:bg-primary enabled:hover:border-primary disabled:bg-primary/40 font-medium rounded-full text-sm w-full sm:w-auto text-center;
+  @apply relative text-page border-2 border-hover-primary bg-hover-primary transition enabled:hover:bg-primary enabled:hover:border-primary disabled:bg-primary/40 font-medium rounded-[var(--radius-control)] text-sm w-full sm:w-auto text-center;
 }
 
 .outlined {
   padding: 5px 10px;
-  @apply relative text-primary border-2 border-primary transition duration-300 enabled:hover:text-white enabled:hover:bg-primary rounded-full flex items-center justify-center font-medium text-sm w-full sm:w-auto text-center;
+  @apply relative text-primary border-2 border-primary transition duration-300 enabled:hover:text-page enabled:hover:bg-primary rounded-[var(--radius-control)] flex items-center justify-center font-medium text-sm w-full sm:w-auto text-center;
 }
 
 .dashed {
@@ -89,11 +557,11 @@ textarea {
 }
 
 .filled.primary {
-  @apply bg-primary text-white;
+  @apply bg-primary text-page;
 }
 
 .icon-button {
-  @apply min-w-10 w-10 min-h-10 h-10 rounded-full;
+  @apply min-w-10 w-10 min-h-10 h-10 rounded-[var(--radius-control)];
 }
 
 .appear {
@@ -104,8 +572,11 @@ textarea {
   animation: disappear 0.5s ease 1;
 }
 
+/* mb-5 does not belong here: the shared library reuses submit primary for its
+   own chrome, the tabs and the scroll to top button among it, and the margin
+   leaked into both. The two auth buttons that want the gap ask for it. */
 .submit.primary {
-  @apply mb-5 relative text-white self-start bg-light-primary transition-all enabled:hover:bg-primary enabled:focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 duration-500 ease-in-out;
+  @apply relative text-page self-start bg-hover-primary transition-all enabled:hover:bg-primary enabled:focus:ring-4 focus:outline-none focus:ring-primary/40 font-medium rounded-[var(--radius-control)] text-sm w-full sm:w-auto px-5 py-2.5 text-center duration-500 ease-in-out;
 }
 
 @keyframes appear {
@@ -144,4 +615,165 @@ textarea {
   100% {
     transform: rotate(360deg);
   }
+}
+
+/* The shared dropdown reuses the round icon button for its rows, so each one
+   arrives as a fixed size grey pill. The rows read as a menu, not as buttons:
+   flat, full width, and only filled on hover. Plain CSS on purpose, the
+   library ships these rules unlayered and @apply would lose the cascade. */
+.action.action-dropdown-item {
+  width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  background-color: transparent;
+}
+
+.action.action-dropdown-item:hover:not(:disabled) {
+  background-color: color-mix(in oklab, var(--color-sheen) 12%, transparent);
+}
+
+.actions-container.actions-dropdown-list {
+  gap: 0.125rem;
+}
+
+/* The rich text editor paints itself in hardcoded light greys (#f5f5f5
+   toolbar, #222 icons, #ddd borders) and injects that stylesheet at runtime,
+   so it lands after this file and wins any specificity tie. Doubling the
+   class buys the tie back and puts the editor on the theme's own tokens. */
+.rsw-editor.rsw-editor {
+  background-color: var(--color-base-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  min-height: 15rem;
+}
+
+.rsw-toolbar.rsw-toolbar {
+  background-color: var(--color-base);
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  padding: 0.25rem;
+}
+
+.rsw-btn.rsw-btn {
+  color: var(--color-fg);
+  border-radius: 0.375rem;
+}
+
+.rsw-btn.rsw-btn:hover {
+  background-color: var(--color-base-dark);
+}
+
+.rsw-btn.rsw-btn[data-active="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-page);
+}
+
+.rsw-separator.rsw-separator {
+  border-right: 1px solid var(--color-border);
+}
+
+/* the headings dropdown is a bare select, it inherits none of the above */
+.rsw-dd.rsw-dd {
+  background-color: var(--color-base);
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  color: var(--color-fg);
+  padding: 0.125rem 0.25rem;
+}
+
+.rsw-ce.rsw-ce {
+  color: var(--color-fg);
+  padding: 1rem;
+}
+
+.rsw-ce.rsw-ce:focus {
+  outline: 1px solid var(--color-primary);
+}
+
+/* the editor holds html and a contenteditable renders it as it comes, with
+   no reset in the way, so lists and headings need their marks back */
+.rsw-ce ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.rsw-ce ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.rsw-ce h1,
+.rsw-ce h2,
+.rsw-ce h3,
+.rsw-ce h4 {
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.rsw-ce h1 {
+  font-size: 1.5rem;
+}
+
+.rsw-ce h2 {
+  font-size: 1.25rem;
+}
+
+.rsw-ce h3 {
+  font-size: 1.125rem;
+}
+
+.rsw-ce a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* The banner used to load a stock photo of a hotel from an external cdn, left
+   over from the template this dashboard started as: wrong game, and a remote
+   request that hangs on a slow link. It wears the frame the art wears
+   instead, which costs nothing to download. */
+.welcome-banner {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-control);
+}
+
+/* A counter reads as a number first, so the card stacks instead of laying its
+   two halves against each other the way a section card does. */
+.stat-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.stat-count {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-label {
+  color: color-mix(in oklab, var(--color-fg) 70%, transparent);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+/* The scroll to top button is a .submit as well, and .submit sets position
+   relative, a full width and a pill radius. Both rules are unlayered and
+   equally specific, so the fixed button dropped into the flow and hung 16px
+   off the left edge of the page. This has to stay the last rule in the file:
+   a specificity tie is settled by order, and .submit.primary matches it. */
+.to-top.to-top {
+  position: fixed;
+  /* above the save fab, and clear of the table footer whose pager sits in
+     the same corner */
+  inset: auto 1rem 5.75rem auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: var(--radius-control);
 }

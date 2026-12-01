@@ -1,0 +1,68 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client", "vite-plugin-pwa/client"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": true,
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "paths": {
+      "api": ["./src/shared/api"],
+      "api/*": ["./src/shared/api/*"],
+      "assets": ["./src/shared/assets"],
+      "assets/*": ["./src/shared/assets/*"],
+      "components": ["./src/shared/components"],
+      "components/*": ["./src/shared/components/*"],
+      "partials": ["./src/shared/partials"],
+      "partials/*": ["./src/shared/partials/*"],
+      "lib": ["./src/shared/lib"],
+      "lib/*": ["./src/shared/lib/*"],
+      "hooks": ["./src/shared/hooks"],
+      "hooks/*": ["./src/shared/hooks/*"],
+      "utils": ["./src/shared/utils"],
+      "utils/*": ["./src/shared/utils/*"],
+      "lang": ["./src/shared/lang"],
+      "lang/*": ["./src/shared/lang/*"],
+      "layouts": ["./src/app/layouts"],
+      "layouts/*": ["./src/app/layouts/*"],
+      "pages": ["./src/app"],
+      "pages/*": ["./src/app/*"],
+      "providers": ["./src/app/providers"],
+      "providers/*": ["./src/app/providers/*"],
+      "app": ["./src/app"],
+      "app/*": ["./src/app/*"],
+      "shared": ["./src/shared"],
+      "shared/*": ["./src/shared/*"],
+      "features": ["./src/features"],
+      "features/*": ["./src/features/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": [
+    "src/**/__tests__/**",
+    "src/test/**",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.spec.ts",
+    "src/**/*.spec.tsx"
+  ]
+}

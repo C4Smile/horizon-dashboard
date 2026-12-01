@@ -1,0 +1,148 @@
+{
+  "daysOfTheWeek": {
+    "0": "Domingo",
+    "1": "Lunes",
+    "2": "Martes",
+    "3": "Miércoles",
+    "4": "Jueves",
+    "5": "Viernes",
+    "6": "Sábado"
+  },
+  "components": {
+    "table": {
+      "filters": {
+        "title": "Filtros",
+        "range": {
+          "start": "Desde",
+          "end": "Hasta"
+        }
+      },
+      "pageSizes": "Filas por página",
+      "jumpToPage": "Saltar a página",
+      "from": "del",
+      "to": "al",
+      "of": "de",
+      "results": "resultados",
+      "empty": "No hay resultados",
+      "selectAllRows": "Seleccionar todas las filas",
+      "selectRow": "Seleccionar fila",
+      "selectedCount": "{{count}} seleccionados"
+    },
+    "form": {
+      "editing": "Editando"
+    },
+    "editor": {
+      "styles": "Estilos",
+      "normal": "Normal",
+      "heading1": "Título 1",
+      "heading2": "Título 2",
+      "heading3": "Título 3"
+    }
+  },
+  "appName": "Horizon dashboard",
+  "buttons": {
+    "expandSidebar": "Abrir / cerrar barra lateral",
+    "goHome": "Inicio",
+    "settings": "Configuración",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión",
+    "closeSidebar": "Cerrar barra lateral",
+    "openSidebar": "Abrir barra lateral",
+    "search": "Buscar",
+    "ok": "Aceptar",
+    "cancel": "Cancelar",
+    "list": "Lista",
+    "insert": "Insertar",
+    "yes": "Sí",
+    "no": "No",
+    "save": "Guardar",
+    "submit": "Enviar",
+    "close": "Cerrar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "restore": "Restaurar",
+    "add": "Add",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "showFilters": "Mostrar filtros",
+    "apply": "Aplicar",
+    "toTop": "Ir arriba",
+    "openMenu": "Abrir menú",
+    "closeNotification": "Cerrar notificación",
+    "back": "Atrás",
+    "startAsGuest": "Entrar como invitado",
+    "skip": "Saltar",
+    "openActions": "Abrir acciones",
+    "columns": "Columnas",
+    "filters": "Filtros",
+    "clear": "Limpiar",
+    "applyFilters": "Aplicar filtros",
+    "reset": "Restablecer"
+  },
+  "labels": {
+    "require": "Requiere",
+    "loading": "Cargando",
+    "updatedAt": "Última actualización",
+    "actions": "Acciones",
+    "none": "-",
+    "tons": "toneladas",
+    "sailors": "marineros",
+    "knots": "nudos",
+    "days": "días",
+    "locked": "Este elemento está bloqueado por otro usuario",
+    "ago": "hace",
+    "minute": "minuto",
+    "minutes": "minutos",
+    "hour": "hora",
+    "hours": "horas",
+    "yesterday": "ayer",
+    "justNow": "justo ahora",
+    "file": "Archivo"
+  },
+  "tooltips": "",
+  "ariaLabels": {
+    "closeDialog": "Cerrar diálogo",
+    "submit": "Enviar",
+    "cancel": "Cancelar",
+    "ok": "Aceptar",
+    "hidePassword": "Ocultar contraseña",
+    "showPassword": "Mostrar contraseña",
+    "bottomNavigationAction": "Acción de navegación",
+    "closeMenu": "Cerrar menú",
+    "openMenu": "Abrir menú",
+    "closeNotification": "Cerrar notificación",
+    "start": "Empezar",
+    "skip": "Saltar",
+    "next": "Siguiente",
+    "viewImage": "Ver imagen completa"
+  },
+  "errors": {
+    "passwordDoNotMatch": "Las contraseñas no coinciden",
+    "invalidImportPayload": "El archivo no tiene el formato esperado",
+    "failedToParseFile": "No se pudo leer el archivo",
+    "unknownError": "Ha ocurrido un error inesperado"
+  },
+  "messages": {
+    "notConnected": "No se estableció conexión con el servidor",
+    "images": "Se debe subir una imagen",
+    "200": "Guardado exitosamente",
+    "201": "{{model}} guardado exitosamente",
+    "204": "{{count}} object(s) eliminado(s) exitosamente",
+    "deleted": "{{count}} objeto(s) eliminado(s) exitosamente",
+    "restored": "{{count}} objeto(s) restaurados(s) exitosamente",
+    "400": "Error al procesar los datos",
+    "401": "Usuario o contraseña incorrectos",
+    "403": "Error: Acceso denegado",
+    "404": "{{model}} no encontrado",
+    "409": "{{model}} ya existe",
+    "429": "Límite de correos electrónicos excedido",
+    "500": "Algo salió mal",
+    "empty": "No hay elementos"
+  },
+  "actions": {
+    "retry": "Reintentar"
+  },
+  "network": {
+    "offline": "Sin conexión"
+  }
+}
