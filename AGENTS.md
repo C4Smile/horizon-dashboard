@@ -7,7 +7,7 @@ Rama por defecto en GitHub: `main`. `master` está obsoleta: no se trabaja ni se
 Panel de administración (React + Vite, oxlint, Vitest, Playwright, Firebase Hosting). Usa la API de `horizon-sever` (puerto 3010).
 
 - `pnpm dev` · `pnpm build` · `pnpm lint` · `pnpm type-check` · `pnpm test` · `pnpm test:e2e`
-- Ojo: `lint` y `type-check` ya fallan en la rama actual; el hook de pre-commit (husky) los corre. Mientras no se arreglen, no culpar al cambio nuevo y no desactivar el hook en el repo.
+- El hook de pre-commit (husky) corre `format` y `lint:fix`. `lint`, `type-check`, `format:check` y `test` pasan en `main`: mantenerlos en verde.
 - `pnpm deploy` publica en producción: solo lo lanza una persona, nunca el agente por su cuenta.
 
 ## Trabajo en equipo (Claude Code y Codex)
