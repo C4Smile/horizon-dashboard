@@ -142,3 +142,5 @@ test-results
 dev-dist
 *.local
 .vite
+
+.DS_Store
